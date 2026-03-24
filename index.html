@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR ALONE TOOL</title>
+
+<style>
+body{
+  margin:0;
+  font-family:monospace;
+  text-align:center;
+  color:#00ff9c;
+  background:linear-gradient(270deg,#050505,#0e0e0e,#050505);
+  background-size:600% 600%;
+  animation:bgMove 10s infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.header{
+  font-size:26px;
+  padding:15px;
+  font-weight:bold;
+}
+.box{
+  background:#0e0e0e;
+  border-radius:20px;
+  padding:15px;
+  width:90%;
+  margin:auto;
+}
+input{
+  width:90%;
+  padding:12px;
+  margin:8px;
+  border-radius:12px;
+  border:none;
+  background:#0e0e0e;
+  color:#00ff9c;
+}
+button{
+  padding:12px 20px;
+  margin:6px;
+  border-radius:15px;
+  border:none;
+  background:#0e0e0e;
+  color:#00ff9c;
+  font-weight:bold;
+}
+#loadingScreen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+.progressBox{
+  width:70%;
+  height:18px;
+  background:#0e0e0e;
+  border-radius:20px;
+  overflow:hidden;
+}
+#progressBar{
+  width:0%;
+  height:100%;
+  background:#00ff9c;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+  <h2>Loading...</h2>
+  <div class="progressBox"><div id="progressBar"></div></div>
+  <h3 id="loadingText">0%</h3>
+</div>
+
+<div class="header">MR ALONE TOOL</div>
+
+<h3 id="clock"></h3>
+
+<input id="channelName" placeholder="Channel Name">
+<input id="channelLink" placeholder="Channel Link">
+<input id="postLink" placeholder="Post Link">
+
+<div class="box">
+<h3>Select Reason</h3>
+
+<label><input type="radio" name="reason" value="Spam Misleading Content"> Spam</label><br>
+<label><input type="radio" name="reason" value="Fake Scam"> Scam</label><br>
+<label><input type="radio" name="reason" value="Fraud Activity"> Fraud</label><br>
+
+</div>
+
+<button onclick="generate()">Generate</button>
+<button onclick="copy()">Copy</button>
+<button onclick="mail()">Email</button>
+
+<br>
+
+<button onclick="wa()">WhatsApp</button>
+<button onclick="tg()">Telegram</button>
+
+<div id="report" class="box"></div>
+
+<h3>Tasbeeh</h3>
+<div class="box">
+<h2 id="count">0</h2>
+<button onclick="inc()">SUBHANALLAH</button>
+<button onclick="res()">RESET</button>
+</div>
+
+<script>
+// Loading
+let p=0;
+let l=setInterval(()=>{
+p+=10;
+document.getElementById("progressBar").style.width=p+"%";
+document.getElementById("loadingText").innerText=p+"%";
+if(p>=100){
+clearInterval(l);
+document.getElementById("loadingScreen").style.display="none";
+}
+},500);
+
+// Clock
+setInterval(()=>{
+let t=new Date().toLocaleTimeString("en-PK",{timeZone:"Asia/Karachi"});
+document.getElementById("clock").innerText="Pakistan Time: "+t;
+},1000);
+
+// Report
+function generate(){
+let n=document.getElementById("channelName").value;
+let c=document.getElementById("channelLink").value;
+let p=document.getElementById("postLink").value;
+let r=document.querySelector('input[name="reason"]:checked');
+if(!r){alert("Select reason");return;}
+document.getElementById("report").innerText=
+"Channel: "+n+"\nLink: "+c+"\nPost: "+p+"\nReason: "+r.value;
+}
+
+// Copy
+function copy(){
+navigator.clipboard.writeText(document.getElementById("report").innerText);
+alert("Copied");
+}
+
+// Email
+function mail(){
+let d=document.getElementById("report").innerText;
+window.location.href="mailto:support@whatsapp.com?subject=Report&body="+encodeURIComponent(d);
+}
+
+// Hidden Links (Base64)
+function wa(){
+let a="aHR0cHM6Ly93YS5tZS8=";
+window.open(atob(a));
+}
+function tg(){
+let b="aHR0cHM6Ly90Lm1lL0tJTkdBTE9ORTAwNw==";
+window.open(atob(b));
+}
+
+// Tasbeeh
+let t=0;
+function inc(){t++;document.getElementById("count").innerText=t;}
+function res(){t=0;document.getElementById("count").innerText=0;}
+</script>
+
+</body>
+</html>
